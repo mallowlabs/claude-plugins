@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Meter, Snapshot } from '../types'
+import { BAR_HEIGHT, BAR_WIDTH, barSvg } from './bar'
 
 const snapshot = atom({ plugin: 'usage-band', key: 'snapshot' } as const, null)
 
@@ -39,9 +40,6 @@ const remaining = (resetsAt: string | undefined, now: number) => {
   return h > 0 ? ` (${h}h${m}m)` : ` (${m}m)`
 }
 
-const levelColor = (percent: number) =>
-  percent >= 80 ? 'error' : percent >= 50 ? 'warning' : 'success'
-
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
@@ -63,20 +61,19 @@ export const register: Register = on => {
     const current = await read($, snapshot)
     if (!current || current.meters.length === 0) return next(e)
 
-    const { Box, Text } = $.ui.resolve(e)
+    const { Box, Svg, Text } = $.ui.resolve(e)
 
     return (
       <Box columnGap={2} flexWrap="wrap">
         {current.meters.map(({ label, percent, resetsAt }) => (
           <Box gap={1} alignItems="center">
             <Text size="caption" dimColor>{label}</Text>
-            <Box width={8} height={0.3} backgroundColor="promptBorder">
-              <Box
-                width={`${Math.min(100, Math.round(percent))}%`}
-                height={0.3}
-                backgroundColor={levelColor(percent)}
-              />
-            </Box>
+            <Svg
+              source={barSvg(percent)}
+              width={BAR_WIDTH}
+              height={BAR_HEIGHT}
+              alt=" "
+            />
             <Text size="caption" tabular>
               {`${Math.floor(percent)}%${remaining(resetsAt, current.now)}`}
             </Text>
