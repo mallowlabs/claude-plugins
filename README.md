@@ -7,6 +7,7 @@ A plugin marketplace for Claude Code.
 | Plugin | Description |
 | --- | --- |
 | [pr-panel](plugins/pr-panel) | Lists open pull requests across your repositories in a side pane |
+| [usage-band](plugins/usage-band) | Shows context, 5-hour and 7-day usage above the prompt in the desktop app |
 
 ## Installation
 

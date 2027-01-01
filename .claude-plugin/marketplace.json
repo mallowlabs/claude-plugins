@@ -7,6 +7,11 @@
       "name": "pr-panel",
       "source": "./plugins/pr-panel",
       "description": "Lists open pull requests across your repositories in a side pane"
+    },
+    {
+      "name": "usage-band",
+      "source": "./plugins/usage-band",
+      "description": "Shows context, 5-hour and 7-day usage above the prompt in the desktop app"
     }
   ]
 }
