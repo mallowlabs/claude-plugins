@@ -65,7 +65,7 @@ const toPullRequest = (node: Node): PullRequest => ({
   ...(node.author && { avatarUrl: node.author.avatarUrl }),
   updatedAt: node.updatedAt,
   isDraft: node.isDraft,
-  isApproved: node.reviewDecision === 'APPROVED',
+  review: node.reviewDecision ?? '',
   isConflicting: node.mergeable === 'CONFLICTING',
   checks: node.commits.nodes[0]?.commit.statusCheckRollup?.state ?? '',
 })

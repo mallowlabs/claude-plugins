@@ -76,6 +76,31 @@ test('refresh lists pull requests by repository', async ($, on) => {
   await ui.unmount()
 })
 
+test('each review decision has its own label and color', async ($, on) => {
+  mock.clock(on, { now: 0 })
+  on('http.fetch', () => ({
+    value: { status: 404, ok: false, headers: {}, text: '' },
+  }))
+  const nodes = [
+    node(1, 'octo/a', 'SUCCESS', { reviewDecision: 'APPROVED' }),
+    node(2, 'octo/a', 'SUCCESS', { reviewDecision: 'CHANGES_REQUESTED' }),
+    node(3, 'octo/a', 'SUCCESS', { reviewDecision: 'REVIEW_REQUIRED' }),
+  ]
+  on('process.run', () =>
+    ran(0, JSON.stringify({ data: { search: { issueCount: 3, nodes } } })),
+  )
+
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'refresh' })
+
+  const colorOf = async (text: RegExp) =>
+    (await ui.find({ type: 'Text', text }))?.props.color
+  expect(await colorOf(/^✓ approved$/)).toBe('success')
+  expect(await colorOf(/^changes requested$/)).toBe('error')
+  expect(await colorOf(/^review required$/)).toBe('warning')
+  await ui.unmount()
+})
+
 test('drafts can be hidden and shown again', async ($, on) => {
   mock.clock(on, { now: 0 })
   on('http.fetch', () => ({

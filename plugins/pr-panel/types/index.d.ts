@@ -6,7 +6,7 @@ export type PullRequest = {
   avatarUrl?: string
   updatedAt: string
   isDraft: boolean
-  isApproved: boolean
+  review?: string
   isConflicting: boolean
   checks: string
 }

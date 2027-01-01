@@ -98,12 +98,24 @@ const checkMark = (checks: string) => {
   }
 }
 
+const reviewLabel = (review: string | undefined) => {
+  switch (review) {
+    case 'APPROVED':
+      return { label: '✓ approved', color: 'success' }
+    case 'CHANGES_REQUESTED':
+      return { label: 'changes requested', color: 'error' }
+    case 'REVIEW_REQUIRED':
+      return { label: 'review required', color: 'warning' }
+    default:
+      return undefined
+  }
+}
+
 const notes = (pr: PullRequest, now: number) =>
   [
     pr.author,
     age(pr.updatedAt, now),
     pr.isDraft && 'draft',
-    pr.isApproved && 'approved',
     pr.isConflicting && 'conflict',
   ]
     .filter(Boolean)
@@ -192,6 +204,7 @@ export const register: Register = on => {
             {repo.pullRequests.map(pr => {
               const { mark, color } = checkMark(pr.checks)
               const icon = iconByUrl[pr.avatarUrl ?? '']
+              const review = reviewLabel(pr.review)
               return (
                 <Box gap={1} alignItems="flex-start">
                   <Text color={color}>{mark}</Text>
@@ -199,9 +212,14 @@ export const register: Register = on => {
                     <Text dimColor={pr.isDraft}>
                       <Link href={pr.url}>{`#${pr.number}`}</Link> {pr.title}
                     </Text>
-                    <Box gap={1} alignItems="center">
+                    <Box columnGap={1} alignItems="center" flexWrap="wrap">
                       {Svg && icon && <Svg source={icon} width={16} height={16} alt=" " />}
                       <Text size="caption" dimColor>{notes(pr, fetchedAt)}</Text>
+                      {review && (
+                        <Text size="caption" weight="semibold" color={review.color}>
+                          {review.label}
+                        </Text>
+                      )}
                     </Box>
                   </Box>
                 </Box>
