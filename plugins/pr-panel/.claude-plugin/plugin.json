@@ -1,0 +1,7 @@
+{
+  "name": "pr-panel",
+  "version": "0.1.0",
+  "description": "Lists open pull requests across your repositories in a side pane",
+  "author": { "name": "mallowlabs" },
+  "types": "./types/index.d.ts"
+}

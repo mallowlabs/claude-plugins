@@ -1,0 +1,12 @@
+{
+  "name": "mallowlabs",
+  "description": "Claude Code plugins by mallowlabs",
+  "owner": { "name": "mallowlabs" },
+  "plugins": [
+    {
+      "name": "pr-panel",
+      "source": "./plugins/pr-panel",
+      "description": "Lists open pull requests across your repositories in a side pane"
+    }
+  ]
+}
