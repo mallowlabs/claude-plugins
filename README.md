@@ -42,3 +42,7 @@ claude plugin test plugins/<plugin>
 ```
 
 To add a plugin, put it in `plugins/<plugin>` and list it in `.claude-plugin/marketplace.json`. Bump `version` in its `plugin.json` on every change, so that installed copies update.
+
+## License
+
+MIT. See [LICENSE](./LICENSE).
